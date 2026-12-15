@@ -1,0 +1,31 @@
+:root {
+  color-scheme: light dark;
+  --fond: #f3f1ec; --carte: #ffffff; --encre: #1b1d2a; --doux: #565a6e; --trait: #dcd8ce; --accent: #9a3b2e;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fond: #14151d; --carte: #1d1f2a; --encre: #ecebe6; --doux: #a7a9b8; --trait: #2f3242; --accent: #e08a6d; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--encre); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main, header, footer { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+header { padding-top: 2.5rem; }
+.marque { display: inline-flex; align-items: baseline; gap: .6rem; color: inherit; text-decoration: none; }
+.marque b { font-family: Georgia, "Times New Roman", serif; font-size: 1.9rem; font-weight: 600; letter-spacing: .01em; }
+.marque span { color: var(--doux); font-size: .95rem; }
+h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 2.1rem; line-height: 1.2; margin: 2.2rem 0 .6rem; }
+h2 { font-size: 1.15rem; margin: 2.2rem 0 .3rem; }
+p { margin: .55rem 0; }
+a { color: var(--accent); }
+.intro { font-size: 1.15rem; color: var(--doux); max-width: 36rem; }
+.app { display: grid; grid-template-columns: 1fr; background: var(--carte); border: 1px solid var(--trait); border-radius: 14px; overflow: hidden; margin: 2rem 0 1rem; }
+.app img { width: 100%; height: auto; display: block; }
+.app div { padding: 1.1rem 1.3rem 1.3rem; }
+.app h2 { margin: 0 0 .2rem; font-size: 1.3rem; }
+.etat { display: inline-block; font-size: .85rem; color: var(--doux); border: 1px solid var(--trait); border-radius: 99px; padding: .05rem .6rem; margin-bottom: .4rem; }
+.date { color: var(--doux); }
+.retour { display: inline-block; margin-top: 2rem; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1.2rem; margin: .6rem 0; }
+dt { color: var(--doux); }
+dd { margin: 0; }
+footer { margin-top: 3.5rem; padding-top: 1.2rem; padding-bottom: 2.5rem; border-top: 1px solid var(--trait); color: var(--doux); font-size: .92rem; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
+footer a { color: inherit; }
