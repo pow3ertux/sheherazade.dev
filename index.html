@@ -1,53 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sheherazade : applications mobiles</title>
-<meta name="description" content="Sheherazade conçoit des applications et des jeux mobiles simples, sans compte et respectueux de la vie privée.">
-<link rel="stylesheet" href="/style.css?v=2">
+<title>Sheherazade — Jeux et applications Android</title>
+<meta name="description" content="Découvre les cinq applications Android du studio indépendant Sheherazade. Aperçu des nouvelles versions gratuites avec don facultatif.">
+<link rel="icon" href="images/etoile.svg">
+<link rel="stylesheet" href="studio.css">
+<script defer src="studio.js"></script>
 </head>
 <body>
-<header><a class="marque" href="/"><b>Sheherazade</b><span>applications mobiles</span></a></header>
-<main>
-  <h1>Des applications simples, qui respectent ton temps et tes données.</h1>
-  <p class="intro">Sheherazade conçoit des applications et des jeux pour Android. Pas de compte à créer, le moins de données possible, et des idées qu'on a envie de retrouver chaque jour.</p>
-
-  <article class="app">
-    <img src="/images/ville-mystere.jpg" alt="Ville mystère : une carte de France en points et un panneau d'entrée de ville" width="1024" height="500">
-    <div>
-      <span class="etat">Disponible sur Google Play</span>
-      <h2>Ville mystère</h2>
-      <p>Chaque jour, une ville de France à retrouver en six essais. Après chaque proposition, le jeu indique la distance et la direction à suivre. Sans connexion, sans publicité et sans collecte de données.</p>
-      <p><a class="bouton" href="https://play.google.com/store/apps/details?id=dev.sheherazade.villemystere">Télécharger sur Google Play</a></p>
-      <p><a href="/ville-mystere/confidentialite/">Politique de confidentialité</a></p>
-    </div>
-  </article>
-
-  <article class="app">
-    <img src="/images/planetsnake.jpg" alt="PlanetSnake : un serpent violet sur une planète avec continents, océans et nuages" width="1024" height="500">
-    <div>
-      <span class="etat">Disponible sur Google Play</span>
-      <h2>PlanetSnake</h2>
-      <p>Le snake qui fait le tour du monde : ton serpent avance sur une vraie planète en 3D, avec ses continents, ses océans et ses nuages, et grandit à chaque boule rose avalée. Gratuit, avec publicité.</p>
-      <p><a class="bouton" href="https://play.google.com/store/apps/details?id=dev.sheherazade.planetsnake">Télécharger sur Google Play</a></p>
-      <p><a href="/planetsnake/confidentialite/">Politique de confidentialité</a></p>
-    </div>
-  </article>
-
-  <article class="app">
-    <img src="/images/souffleur.png" alt="Souffleur : regardez l'objectif, le texte vient à vous" width="1024" height="500">
-    <div>
-      <span class="etat">Bientôt sur Google Play</span>
-      <h2>Souffleur</h2>
-      <p>Ton texte défile près de la caméra pendant que ton téléphone te filme : tu regardes l'objectif, sans rien apprendre par cœur. Sans compte, sans publicité et sans filigrane. Gratuit, avec un achat unique en option.</p>
-      <p><a href="/souffleur/confidentialite/">Politique de confidentialité</a></p>
-    </div>
-  </article>
-
-  <h2>Contact</h2>
-  <p>Une question, une idée ou un souci avec une application : <a href="mailto:support@sheherazade.dev">support@sheherazade.dev</a></p>
-  <p><a href="/soutien/">Soutenir le studio ou proposer une idée</a></p>
+<header class="wrap"><a class="brand" href="index.html"><img src="images/etoile.svg" alt="" width="34" height="34">Sheherazade</a>
+<nav><a href="#collection">Les applis</a><a href="mailto:support@sheherazade.dev?subject=Une%20id%C3%A9e">Une idée ?</a><a class="support" href="soutien/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.6 12.5C-2 6.7 5.3-1 12 6c6.7-7 14 0.7 8.4 6.5Z"/></svg>Soutenir<span> le studio</span></a></nav></header>
+<main class="wrap">
+<section class="hero" aria-label="À découvrir" data-key="planetsnake">
+<div class="art" aria-hidden="true">
+ <div class="orbit o1"></div><div class="orbit o2"></div>
+ <div class="motif"><img id="icon" alt="" src="images/catalogue/planetsnake.png"></div>
+ <svg class="satellite" viewBox="0 0 100 80"><defs><linearGradient id="l" x1="0" x2="0.5" y2="1"><stop stop-color="#FFF298"/><stop offset="1" stop-color="#FF9257"/></linearGradient></defs><g transform="rotate(-32 50 40)"><ellipse cx="50" cy="40" rx="45" ry="9" stroke="#FFA079" fill="none" stroke-width="5"/><circle cx="50" cy="40" r="26" fill="url(#l)"/><path stroke="#FFE4A5" stroke-width="5" d="M5 40a45 9 0 0 0 90 0" fill="none"/></g></svg>
+ <span class="star s1">✦</span><span class="star s2">✦</span><span class="star s3">✧</span>
+</div>
+<div class="copy" aria-live="polite">
+ <div class="category"><span id="kind">Arcade</span><span>Android</span></div>
+ <h1 id="name">PlanetSnake</h1>
+ <p id="description">Attrape les fruits roses, évite ta queue et fais le tour de la Terre. Jusqu’où iras-tu ?</p>
+ <div class="actions"><button id="preview">Voir l’appli <span>↗</span></button><a id="play" href="https://play.google.com/store/apps/details?id=dev.sheherazade.planetsnake">Google Play ↗</a></div>
+</div>
+<div class="stepper"><button id="prev" aria-label="Appli précédente">←</button><button id="next" aria-label="Appli suivante">→</button><span id="num">01</span><i></i>05</div>
+</section>
+<section id="collection" aria-label="Le catalogue">
+<div class="heading"><h2>Les applis du studio</h2><p>Gratuites <span>·</span> Don facultatif</p></div>
+<div id="choices"></div>
+<noscript><p>Ville mystère, Panne sèche, Faïence et Souffleur complètent la collection. <a href="soutien/index.html">Écrire au studio</a></p></noscript>
+</section>
 </main>
-<footer><span>© 2026 Sheherazade</span><a href="/mentions-legales/">Mentions légales</a><a href="/ville-mystere/confidentialite/">Confidentialité de Ville mystère</a><a href="/planetsnake/confidentialite/">Confidentialité de PlanetSnake</a><a href="/souffleur/confidentialite/">Confidentialité de Souffleur</a></footer>
+<footer class="wrap"><span>© 2026 Sheherazade</span><a href="mailto:support@sheherazade.dev">Contact</a><a href="mentions-legales/index.html">Mentions légales</a></footer>
+<dialog id="detail" aria-labelledby="detailName">
+<button class="close" aria-label="Fermer">×</button>
+<div class="details"><div class="device"><img id="screen" alt="">
+<div class="switch" role="group" aria-label="Écran affiché"><button id="homeView" aria-pressed="true">Accueil</button><button id="supportView" aria-pressed="false">Soutien</button></div>
+</div>
+<div class="info"><p class="label" id="detailKind"></p><h2 id="detailName"></h2>
+<p id="detailText"></p><div class="extras"><strong>Accès gratuit</strong><p>Toutes les fonctions de cette nouvelle version sont gratuites. Le don est facultatif. Google Play peut encore proposer une version précédente.</p></div>
+<a id="store" class="pill">Voir sur Google Play ↗</a>
+<a href="soutien/index.html">Soutenir le studio ↗</a><a id="feedback">Proposer une idée ↗</a><a id="privacy">Confidentialité</a></div></div>
+</dialog>
 </body></html>

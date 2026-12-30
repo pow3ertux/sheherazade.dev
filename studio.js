@@ -1,0 +1,72 @@
+const apps=[
+ ['planetsnake','PlanetSnake','Arcade','Attrape les fruits roses, évite ta queue et fais le tour de la Terre. Jusqu’où iras-tu ?','Maintiens le doigt à gauche ou à droite de la planète pour tourner. Ton meilleur score reste sur ton téléphone.','planetsnake'],
+ ['ville-mystere','Ville mystère','Géographie','Une ville de France, six essais. Chaque flèche te rapproche de la réponse du jour.','Commence par une ville que tu connais. Suis ensuite la distance et la direction indiquées. Retrouve aussi les défis passés et les parties libres.','villemystere'],
+ ['panne-seche','Panne sèche','Course','Les rouges te collent au pare-chocs. Attrape les bidons avant eux pour rester en course.','Choisis la couleur de ta voiture et lance un niveau ou une course libre. Un bidon remplit 30 % de ton réservoir.','pile_up'],
+ ['faience','Faïence','Logique','Une grille, quelques chiffres et un motif qui se révèle carreau par carreau.','Noircis les cases en suivant les indices de chaque ligne et colonne. Pose les carreaux terminés pour composer tes murs.','faience'],
+ ['souffleur','Souffleur','Vidéo','Regarde l’objectif. Ton texte défile juste à côté pendant que tu te filmes.','Écris ton texte ou essaie un exemple. Règle la vitesse de défilement et la taille des lettres avant de filmer. Les vidéos restent sur ton téléphone.','souffleur']
+]
+const $=s=>document.querySelector(s)
+const detail=$('#detail')
+let selected=0
+function select(i){
+ selected=(i+apps.length)%apps.length
+ const [id,name,kind,desc,more,play]=apps[selected]
+ $('.hero').dataset.key=id
+ $('#icon').src='images/catalogue/'+id+'.png'
+ $('#name').textContent=name
+ $('#kind').textContent=kind
+ $('#description').textContent=desc
+ $('#num').textContent=String(selected+1).padStart(2,'0')
+ $('#detailKind').textContent=kind+' · Android'
+ $('#detailName').textContent=name
+ $('#detailText').textContent=more
+ $('#screen').alt='Écran de '+name
+ $('#privacy').href=id+'/confidentialite/index.html'
+ $('#feedback').href='mailto:support@sheherazade.dev?subject='+encodeURIComponent('Une idée pour '+name)
+ for(const link of [$('#play'),$('#store')]){
+  link.hidden=!play
+  if(play)link.href='https://play.google.com/store/apps/details?id=dev.sheherazade.'+play
+  else link.removeAttribute('href')
+ }
+ Array.from($('#choices').children).forEach((el,j)=>el.setAttribute('aria-pressed',j===selected))
+}
+function displayShot(support){
+ const [id,name]=apps[selected]
+ $('#screen').src='images/catalogue/'+id+(support?'-don.png':'-app.png')
+ $('#screen').alt=(support?'Soutien dans ':'Accueil de ')+name
+ $('#homeView').setAttribute('aria-pressed',!support)
+ $('#supportView').setAttribute('aria-pressed',support)
+}
+$('#homeView').onclick=()=>displayShot(false)
+$('#supportView').onclick=()=>displayShot(true)
+const openDetail=()=>{
+ displayShot(false)
+ detail.showModal()
+ detail.scrollTop=0
+}
+apps.forEach(([id,name,kind],i)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<img width="58" height="58" alt="" src="images/catalogue/'+id+'.png"><span><strong>'+name+'</strong><small>'+kind+'</small></span>'
+ b.onclick=()=>{
+  if(i===selected){openDetail();return}
+  select(i)
+  if($('.hero').getBoundingClientRect().top<0)$('.hero').scrollIntoView({block:'start'})
+ }
+ $('#choices').append(b)
+})
+$('#prev').onclick=()=>select(selected-1)
+$('#next').onclick=()=>select(selected+1)
+$('#preview').onclick=openDetail
+$('.close').onclick=()=>detail.close()
+detail.onclick=e=>{if(e.target===detail)detail.close()}
+document.addEventListener('keydown',e=>{
+ if(detail.open||e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft')select(selected+(e.key==='ArrowRight'?1:-1))
+})
+let x,y
+$('.hero').addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true})
+$('.hero').addEventListener('touchend',e=>{
+ const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y
+ if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)select(selected+(dx<0?1:-1))
+},{passive:true})
+select(Math.max(0,apps.findIndex(a=>a[0]===location.hash.slice(1))))

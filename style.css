@@ -30,3 +30,8 @@ dt { color: var(--doux); }
 dd { margin: 0; }
 footer { margin-top: 3.5rem; padding-top: 1.2rem; padding-bottom: 2.5rem; border-top: 1px solid var(--trait); color: var(--doux); font-size: .92rem; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; }
 footer a { color: inherit; }
+@font-face{font-family:DM;src:url(fonts/DM.woff2) format('woff2');font-weight:100 1000;font-display:swap}
+body{font-family:DM,system-ui,sans-serif}
+h1,h2,.marque{letter-spacing:-.04em}
+a.marque::before{content:'';display:inline-block;width:36px;height:36px;background:url(images/etoile.svg) center/contain no-repeat;flex:none}
+@media(prefers-color-scheme:light){:root{--accent:#5d3ec9;--fond:#fbfaf7;--encre:#1c1928}}
