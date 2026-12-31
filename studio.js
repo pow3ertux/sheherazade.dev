@@ -1,4 +1,5 @@
 const apps=[
+ ['bocal','Bocal','Cuisine','Un coup d’œil dans ta réserve, des menus pour la semaine et la liste des courses qui se remplit au fil des repas.','Prévois tes repas à partir de ce que tu as déjà. Bocal ajoute les ingrédients manquants à tes courses. Une fois le plat cuisiné, confirme pour mettre ta réserve à jour.',''],
  ['planetsnake','PlanetSnake','Arcade','Attrape les fruits roses, évite ta queue et fais le tour de la Terre. Jusqu’où iras-tu ?','Maintiens le doigt à gauche ou à droite de la planète pour tourner. Ton meilleur score reste sur ton téléphone.','planetsnake'],
  ['ville-mystere','Ville mystère','Géographie','Une ville de France, six essais. Chaque flèche te rapproche de la réponse du jour.','Commence par une ville que tu connais. Suis ensuite la distance et la direction indiquées. Retrouve aussi les défis passés et les parties libres.','villemystere'],
  ['panne-seche','Panne sèche','Course','Les rouges te collent au pare-chocs. Attrape les bidons avant eux pour rester en course.','Choisis la couleur de ta voiture et lance un niveau ou une course libre. Un bidon remplit 30 % de ton réservoir.','pile_up'],
@@ -7,6 +8,7 @@ const apps=[
 ]
 const $=s=>document.querySelector(s)
 const detail=$('#detail')
+const defaultExtras=$('.extras p').textContent
 let selected=0
 function select(i){
  selected=(i+apps.length)%apps.length
@@ -20,6 +22,14 @@ function select(i){
  $('#detailKind').textContent=kind+' · Android'
  $('#detailName').textContent=name
  $('#detailText').textContent=more
+ const bocal=id==='bocal'
+ $('#soon').hidden=!bocal||Boolean(play)
+ $('#menusView').hidden=$('#coursesView').hidden=!bocal
+ $('#homeView').textContent=bocal?'Réserve':'Accueil'
+ $('#supportView').textContent=bocal?'Bilan':'Soutien'
+ detail.classList.toggle('bocal',bocal)
+ $('.extras p').textContent=bocal?
+  'Sans compte ni publicité. Tes données restent sur ton téléphone. Disponible en six langues.'+(play?'':' Bientôt sur Google Play.'):defaultExtras
  $('#screen').alt='Écran de '+name
  $('#privacy').href=id+'/confidentialite/index.html'
  $('#feedback').href='mailto:support@sheherazade.dev?subject='+encodeURIComponent('Une idée pour '+name)
@@ -30,17 +40,16 @@ function select(i){
  }
  Array.from($('#choices').children).forEach((el,j)=>el.setAttribute('aria-pressed',j===selected))
 }
-function displayShot(support){
+const views={app:$('#homeView'),menus:$('#menusView'),courses:$('#coursesView'),don:$('#supportView')}
+function displayShot(view){
  const [id,name]=apps[selected]
- $('#screen').src='images/catalogue/'+id+(support?'-don.png':'-app.png')
- $('#screen').alt=(support?'Soutien dans ':'Accueil de ')+name
- $('#homeView').setAttribute('aria-pressed',!support)
- $('#supportView').setAttribute('aria-pressed',support)
+ $('#screen').src='images/catalogue/'+id+'-'+view+'.png'
+ $('#screen').alt=name+' · '+views[view].textContent
+ for(const [key,button] of Object.entries(views))button.setAttribute('aria-pressed',String(key===view))
 }
-$('#homeView').onclick=()=>displayShot(false)
-$('#supportView').onclick=()=>displayShot(true)
+for(const [key,button] of Object.entries(views))button.onclick=()=>displayShot(key)
 const openDetail=()=>{
- displayShot(false)
+ displayShot('app')
  detail.showModal()
  detail.scrollTop=0
 }
