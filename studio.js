@@ -10,7 +10,9 @@ const apps=[
 const $=s=>document.querySelector(s)
 const detail=$('#detail')
 const defaultExtras=$('.extras p').textContent
-$('#total').textContent=String(apps.length).padStart(2,'0')
+const total=$('#total')
+const presentation=$('#presentation')
+if(total)total.textContent=String(apps.length).padStart(2,'0')
 let selected=0
 function select(i){
  selected=(i+apps.length)%apps.length
@@ -31,7 +33,7 @@ function select(i){
  $('#menusView').hidden=$('#coursesView').hidden=!bocal
  $('#homeView').textContent=bocal?'Réserve':'Accueil'
  $('#supportView').textContent=bocal?'Bilan':vague?'Historique':'Soutien'
- $('#presentation').hidden=!vague
+ if(presentation)presentation.hidden=!vague
  detail.classList.toggle('bocal',bocal)
  $('.extras p').textContent=bocal?
   'Sans compte ni publicité. Tes données restent sur ton téléphone. Disponible en six langues.'+(play?'':' Bientôt sur Google Play.'):
