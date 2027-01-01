@@ -22,6 +22,7 @@ nav a:hover,footer a:hover,.info a:hover{color:var(--accent)}
 .hero[data-key=panne-seche]{--hue:#414f9f;--deep:#101638;--pop:#ffd443}
 .hero[data-key=faience]{--hue:#345ede;--deep:#0f2863;--pop:#ffe498}
 .hero[data-key=souffleur]{--hue:#216c5b;--deep:#0a2726;--pop:#ffea47}
+.hero[data-key=passe-la-vague]{--hue:#18738c;--deep:#082d40;--pop:#b9eff0}
 .copy{position:relative;padding:clamp(58px,5.5vw,81px) 0 116px 6%;width:57%;pointer-events:none}
 .copy a,.copy button{pointer-events:auto}
 .category,.label{font-weight:700;letter-spacing:.13em;font-size:12px;text-transform:uppercase;gap:14px;color:var(--pop)}
@@ -62,7 +63,7 @@ h1{font-size:clamp(46px,6.1vw,88px);letter-spacing:-.072em;line-height:1.04;font
 h2{font-size:30px;line-height:1.15;letter-spacing:-.05em;font-weight:780}
 .heading p{color:#625e72;font-size:14px}
 .heading p span{margin:0 4px;color:#806ae3}
-#choices{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+#choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 #choices button{min-width:0;background:white;gap:13px;text-align:left;padding:15px 13px;border-radius:21px;border:1px solid var(--line);transition:box-shadow .16s}
 #choices button[aria-pressed=true]{border-color:#7055e9;box-shadow:0 0 0 1.5px #7055e9;background:#f3f1ff}
 #choices button:hover{border-color:var(--accent)}
@@ -161,7 +162,6 @@ body:has(dialog[open]){overflow:hidden}
 .bocal .info .label{color:#176341}
 #choices button[aria-pressed=true]:first-child{border-color:#267455;box-shadow:0 0 0 1.5px #267455;background:#eff6e7}
 @media(min-width:761px) and (max-width:1230px){
- #choices{grid-template-columns:repeat(3,minmax(0,1fr))}
  #choices button{flex-direction:row;align-items:center}
 }
 @media(min-width:1231px){#choices button{gap:9px;padding-inline:10px}#choices img{width:48px}}
